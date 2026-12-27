@@ -3,7 +3,11 @@
 > Free, browser-based AI utility hub with local-only processing (LLM token & API cost estimator, llms.txt generator, JSON formatter).
 
 ## Core Tools
-- Hub: https://mvp-03.fitbatch-hq.workers.dev/
+- Hub (v0.2): https://mvp-03.fitbatch-hq.workers.dev/
+- LLM Token & API Cost Calculator: https://mvp-03.fitbatch-hq.workers.dev/llm-token-calculator/
+- llms.txt Generator: https://mvp-03.fitbatch-hq.workers.dev/llms-txt-generator/
+- JSON Formatter & Validator: https://mvp-03.fitbatch-hq.workers.dev/json-formatter/
 
 ## Crawl & Index
 - Sitemap: https://mvp-03.fitbatch-hq.workers.dev/sitemap.xml
+- Robots: https://mvp-03.fitbatch-hq.workers.dev/robots.txt
