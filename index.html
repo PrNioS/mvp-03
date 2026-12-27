@@ -24,4 +24,195 @@
     body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);padding:16px 14px 48px;line-height:1.45}
     .wrap{max-width:700px;margin:0 auto}
     .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-    .logo{font-size
+    .logo{font-size:21px;font-weight:800}.logo span{color:var(--brand)}
+    .ver{font-size:11px;font-weight:700;color:var(--brand);background:var(--soft);border:1px solid #c7d2fe;padding:2px 8px;border-radius:999px;margin-left:6px}
+    .lang{display:inline-flex;border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px}
+    .lang button{border:0;background:transparent;color:var(--sub);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer}
+    .lang button.on{background:var(--text);color:#fff}
+    .desc{font-size:13px;color:var(--muted)}
+    .trust{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:#4338ca;background:var(--soft);padding:5px 10px;border-radius:8px}
+    .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+    .tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:12px;padding:10px 6px;font-size:12px;font-weight:700;cursor:pointer}
+    .tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+    h2{font-size:15px;font-weight:800;margin-bottom:10px}
+    .f{margin-bottom:10px}
+    .f label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+    .f input,.f textarea,.f select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .f textarea{min-height:110px;resize:vertical}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .hero{background:var(--soft);border:1px solid #c7d2fe;border-radius:14px;padding:14px;margin-bottom:10px}
+    .hl{font-size:12px;font-weight:700;color:#3730a3}
+    .hv{font-size:26px;font-weight:800;margin-top:2px}
+    .hs{font-size:12px;color:var(--muted);margin-top:4px}
+    .sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .si{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px}
+    .sk{font-size:11px;color:var(--sub);font-weight:600}
+    .sv{font-size:15px;font-weight:800;margin-top:2px}
+    .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer}
+    .btn.alt{background:#fff;color:var(--brand)}
+    .out{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:pre-wrap;word-break:break-all;margin-top:10px;max-height:240px;overflow:auto}
+    .err{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:8px 10px;border-radius:10px;font-size:12px;margin-top:8px}
+    .ok{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 10px;border-radius:10px;font-size:12px;margin-top:8px}
+    .cross{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .cross a{color:var(--brand);font-weight:800;text-decoration:none}
+    footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    footer a{color:var(--muted);text-decoration:none;font-weight:600}
+    .hide{display:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="top">
+        <div><span class="logo">Prompt<span>Kit</span></span><span class="ver">v0.1</span></div>
+        <div class="lang">
+          <button id="bEn" class="on" type="button">EN</button>
+          <button id="bKo" type="button">KO</button>
+        </div>
+      </div>
+      <p id="t_desc" class="desc">Free AI utility hub: LLM token &amp; API cost estimator, llms.txt generator, and JSON formatter.</p>
+      <div id="t_trust" class="trust">● Browser-only processing · No prompts or keys uploaded</div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab on" data-t="tk" id="t_tabTk" type="button">Token &amp; Cost</button>
+      <button class="tab" data-t="lm" id="t_tabLm" type="button">llms.txt Gen</button>
+      <button class="tab" data-t="js" id="t_tabJs" type="button">JSON Tool</button>
+    </nav>
+
+    <section id="p_tk" class="card">
+      <h2 id="t_tkTitle">LLM Token &amp; API Cost Estimator</h2>
+      <div class="f">
+        <label for="tk_in" id="t_tkIn">Paste prompt or text</label>
+        <textarea id="tk_in" placeholder="Paste your system prompt, article, or code here..."></textarea>
+      </div>
+      <div class="g2">
+        <div class="f"><label for="tk_pIn" id="t_tkPin">Input price ($ / 1M tokens)</label><input id="tk_pIn" type="number" step="0.05" value="2.50" inputmode="decimal" /></div>
+        <div class="f"><label for="tk_pOut" id="t_tkPout">Output price ($ / 1M tokens)</label><input id="tk_pOut" type="number" step="0.05" value="10.00" inputmode="decimal" /></div>
+      </div>
+      <div class="f">
+        <label for="tk_outR" id="t_tkOutR">Estimated output tokens</label>
+        <input id="tk_outR" type="number" value="500" inputmode="numeric" />
+      </div>
+      <div class="hero">
+        <div class="hl" id="t_tkHero">Estimated Input Tokens</div>
+        <div class="hv" id="tk_cnt">0</div>
+        <div class="hs" id="tk_chars">0 chars · 0 words</div>
+      </div>
+      <div class="sg">
+        <div class="si"><div class="sk" id="t_tkCost1">Per Request Cost</div><div class="sv" id="tk_c1">$0.0000</div></div>
+        <div class="si"><div class="sk" id="t_tkCost1k">Per 1,000 Requests</div><div class="sv" id="tk_c1k">$0.00</div></div>
+      </div>
+    </section>
+
+    <section id="p_lm" class="card hide">
+      <h2 id="t_lmTitle">llms.txt Generator for AI Indexing</h2>
+      <div class="g2">
+        <div class="f"><label for="lm_name">Site / Project Name</label><input id="lm_name" type="text" value="MyApp" /></div>
+        <div class="f"><label for="lm_url">Main URL</label><input id="lm_url" type="text" value="https://example.com/" /></div>
+      </div>
+      <div class="f"><label for="lm_desc">One-line Summary</label><input id="lm_desc" type="text" value="Free browser-based utility tools with local processing." /></div>
+      <div class="f"><label for="lm_links">Key Pages (one per line: Title | URL)</label><textarea id="lm_links">Home | https://example.com/
+Pricing | https://example.com/pricing/</textarea></div>
+      <div class="btns">
+        <button class="btn" id="lm_copy" type="button">Copy llms.txt</button>
+      </div>
+      <pre class="out" id="lm_out"></pre>
+    </section>
+
+    <section id="p_js" class="card hide">
+      <h2 id="t_jsTitle">JSON Formatter &amp; Validator</h2>
+      <div class="f"><label for="js_in">Paste raw JSON</label><textarea id="js_in">{"name":"PromptKit","tools":["tokens","llms.txt","json"],"localOnly":true}</textarea></div>
+      <div class="btns">
+        <button class="btn" id="js_fmt" type="button">Format (Pretty)</button>
+        <button class="btn alt" id="js_min" type="button">Minify</button>
+        <button class="btn alt" id="js_copy" type="button">Copy Output</button>
+      </div>
+      <div id="js_msg"></div>
+      <pre class="out" id="js_out"></pre>
+    </section>
+
+    <div class="cross">
+      <span id="t_cross">More free local tools:</span>
+      <span>
+        <a href="https://mvp-01.fitbatch-hq.workers.dev/" target="_blank" rel="noopener">FitBatch (Images)</a> ·
+        <a href="https://mvp-02.fitbatch-hq.workers.dev/" target="_blank" rel="noopener">ClearCalc (US Tax)</a>
+      </span>
+    </div>
+
+    <footer>PromptKit v0.1 · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a></footer>
+  </div>
+
+  <script>
+    const $=id=>document.getElementById(id);
+    let lang="en";
+
+    document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+      document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
+      ["tk","lm","js"].forEach(k=>$("p_"+k).classList.toggle("hide",k!==b.dataset.t));
+    });
+
+    function estTokens(txt){
+      if(!txt)return 0;
+      let nonAscii=0;
+      for(let i=0;i<txt.length;i++) if(txt.charCodeAt(i)>127) nonAscii++;
+      const ascii=txt.length-nonAscii;
+      return Math.ceil(ascii/4 + nonAscii/1.5);
+    }
+
+    function calcTk(){
+      const txt=$("tk_in").value||"";
+      const tk=estTokens(txt);
+      const words=txt.trim()?txt.trim().split(/\s+/).length:0;
+      const pIn=+$("tk_pIn").value||0, pOut=+$("tk_pOut").value||0, outTk=+$("tk_outR").value||0;
+      const c1=(tk/1e6)*pIn+(outTk/1e6)*pOut;
+      $("tk_cnt").textContent=tk.toLocaleString("en-US");
+      $("tk_chars").textContent=`${txt.length.toLocaleString("en-US")} chars · ${words.toLocaleString("en-US")} words`;
+      $("tk_c1").textContent="$"+c1.toFixed(4);
+      $("tk_c1k").textContent="$"+(c1*1000).toFixed(2);
+    }
+    ["tk_in","tk_pIn","tk_pOut","tk_outR"].forEach(i=>$(i).oninput=calcTk);
+
+    function genLm(){
+      const name=($("lm_name").value||"MyProject").trim();
+      const desc=($("lm_desc").value||"").trim();
+      const url=($("lm_url").value||"https://example.com/").trim().replace(/\/$/,"");
+      const lines=($("lm_links").value||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
+        const [t,u]=l.split("|").map(s=>s.trim());
+        return u?`- ${t}: ${u}`:`- ${t}`;
+      }).join("\n");
+      $("lm_out").textContent=`# ${name}\n\n> ${desc}\n\n## Key Pages\n${lines}\n\n## Crawl & Index\n- Sitemap: ${url}/sitemap.xml\n- Robots: ${url}/robots.txt`;
+    }
+    ["lm_name","lm_url","lm_desc","lm_links"].forEach(i=>$(i).oninput=genLm);
+    $("lm_copy").onclick=async()=>{try{await navigator.clipboard.writeText($("lm_out").textContent);}catch(e){}$("lm_copy").textContent=lang==="ko"?"복사됨":"Copied!";setTimeout(()=>$("lm_copy").textContent=lang==="ko"?"llms.txt 복사":"Copy llms.txt",1400);};
+
+    function runJs(min){
+      const raw=$("js_in").value;
+      try{
+        const obj=JSON.parse(raw);
+        $("js_out").textContent=min?JSON.stringify(obj):JSON.stringify(obj,null,2);
+        $("js_msg").innerHTML=`<div class="ok">${lang==="ko"?"유효한 JSON입니다.":"Valid JSON"}</div>`;
+      }catch(e){
+        $("js_msg").innerHTML=`<div class="err">${e.message}</div>`;
+      }
+    }
+    $("js_fmt").onclick=()=>runJs(false);
+    $("js_min").onclick=()=>runJs(true);
+    $("js_copy").onclick=async()=>{try{await navigator.clipboard.writeText($("js_out").textContent);}catch(e){}$("js_copy").textContent=lang==="ko"?"복사됨":"Copied!";setTimeout(()=>$("js_copy").textContent=lang==="ko"?"결과 복사":"Copy Output",1400);};
+
+    const T={
+      en:{desc:"Free AI utility hub: LLM token & API cost estimator, llms.txt generator, and JSON formatter.",trust:"● Browser-only processing · No prompts or keys uploaded",tabTk:"Token & Cost",tabLm:"llms.txt Gen",tabJs:"JSON Tool",tkTitle:"LLM Token & API Cost Estimator",tkIn:"Paste prompt or text",tkPin:"Input price ($ / 1M tokens)",tkPout:"Output price ($ / 1M tokens)",tkOutR:"Estimated output tokens",tkHero:"Estimated Input Tokens",tkCost1:"Per Request Cost",tkCost1k:"Per 1,000 Requests",lmTitle:"llms.txt Generator for AI Indexing",jsTitle:"JSON Formatter & Validator",cross:"More free local tools:"},
+      ko:{desc:"LLM 토큰·API 비용 계산기, llms.txt 생성기, JSON 포맷터를 한곳에 모은 AI 유틸리티 허브입니다.",trust:"● 브라우저 로컬 처리 · 프롬프트 저장 없음",tabTk:"토큰·비용",tabLm:"llms.txt 생성",tabJs:"JSON 도구",tkTitle:"LLM 토큰 · API 비용 계산기",tkIn:"프롬프트 또는 텍스트 붙여넣기",tkPin:"입력 단가 ($ / 100만 토큰)",tkPout:"출력 단가 ($ / 100만 토큰)",tkOutR:"예상 출력 토큰 수",tkHero:"예상 입력 토큰",tkCost1:"1회 호출 예상 비용",tkCost1k:"1,000회 호출 비용",lmTitle:"AI 검색용 llms.txt 생성기",jsTitle:"JSON 포맷터 · 검증기",cross:"다른 무료 로컬 도구:"}
+    };
+    function setL(l){
+      lang=l;$("bEn").classList.toggle("on",l==="en");$("bKo").classList.toggle("on",l==="ko");
+      Object.entries(T[l]).forEach(([k,v])=>{const e=$("t_"+k);if(e)e.textContent=v;});
+      calcTk();genLm();runJs(false);
+    }
+    $("bEn").onclick=()=>setL("en");$("bKo").onclick=()=>setL("ko");setL("en");
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e219086ad07340a6bde45018f8a852bd"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
