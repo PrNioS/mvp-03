@@ -1,0 +1,9 @@
+# PromptKit
+
+> Free, browser-based AI utility hub with local-only processing (LLM token & API cost estimator, llms.txt generator, JSON formatter).
+
+## Core Tools
+- Hub: https://mvp-03.fitbatch-hq.workers.dev/
+
+## Crawl & Index
+- Sitemap: https://mvp-03.fitbatch-hq.workers.dev/sitemap.xml
