@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Formatter, Minifier &amp; Validator — PromptKit</title>
+  <meta name="description" content="Format, minify, and validate JSON locally in your browser with instant syntax error feedback and zero server uploads." />
+  <link rel="canonical" href="https://mvp-03.fitbatch-hq.workers.dev/json-formatter/" />
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"PromptKit — JSON Formatter & Validator",
+    "url":"https://mvp-03.fitbatch-hq.workers.dev/json-formatter/",
+    "applicationCategory":"DeveloperApplication",
+    "operatingSystem":"All",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+  }
+  </script>
+  <style>
+    :root{--bg:#f4f6fa;--card:#fff;--line:#e2e8f0;--text:#0f172a;--muted:#475569;--sub:#64748b;--brand:#4f46e5;--soft:#eef2ff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);padding:16px 14px 48px;line-height:1.45}
+    .wrap{max-width:700px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .logo{font-size:21px;font-weight:800;text-decoration:none;color:var(--text)}.logo span{color:var(--brand)}
+    .lang{display:inline-flex;border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px}
+    .lang button{border:0;background:transparent;color:var(--sub);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer}
+    .lang button.on{background:var(--text);color:#fff}
+    h1{font-size:20px;font-weight:800;margin:4px 0}
+    .desc{font-size:13px;color:var(--muted)}
+    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+    .nav a{text-decoration:none;font-size:12px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+    .nav a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+    .f{margin-bottom:10px}
+    .f label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+    .f textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;min-height:130px;resize:vertical}
+    .btns{display:flex;flex-wrap:wrap;gap:8px}
+    .btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer}
+    .btn.alt{background:#fff;color:var(--brand)}
+    .out{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:pre-wrap;word-break:break-all;margin-top:10px;max-height:260px;overflow:auto}
+    .err{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:8px 10px;border-radius:10px;font-size:12px;margin-top:8px}
+    .ok{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 10px;border-radius:10px;font-size:12px;margin-top:8px}
+    footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    footer a{color:var(--muted);text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="top">
+        <a class="logo" href="/">Prompt<span>Kit</span></a>
+        <div class="lang"><button id="bEn" class="on" type="button">EN</button><button id="bKo" type="button">KO</button></div>
+      </div>
+      <h1 id="t_h1">JSON Formatter &amp; Validator</h1>
+      <p id="t_desc" class="desc">Pretty-print, minify, and validate JSON locally in your browser.</p>
+      <nav class="nav">
+        <a href="/">All Tools</a>
+        <a href="/llm-token-calculator/">Token &amp; Cost</a>
+        <a href="/llms-txt-generator/">llms.txt Gen</a>
+        <a class="on" href="/json-formatter/">JSON Tool</a>
+      </nav>
+    </header>
+    <section class="card">
+      <div class="f"><label for="js_in">Paste raw JSON</label><textarea id="js_in">{"name":"PromptKit","tools":["tokens","llms.txt","json"],"localOnly":true}</textarea></div>
+      <div class="btns">
+        <button class="btn" id="js_fmt" type="button">Format (Pretty)</button>
+        <button class="btn alt" id="js_min" type="button">Minify</button>
+        <button class="btn alt" id="js_copy" type="button">Copy Output</button>
+      </div>
+      <div id="js_msg"></div>
+      <pre class="out" id="js_out"></pre>
+    </section>
+    <footer>PromptKit v0.2 · <a href="/">Home</a> · <a href="/llms.txt">llms.txt</a></footer>
+  </div>
+  <script>
+    const $=id=>document.getElementById(id);
+    function run(min){
+      try{const o=JSON.parse($("js_in").value);$("js_out").textContent=min?JSON.stringify(o):JSON.stringify(o,null,2);$("js_msg").innerHTML='<div class="ok">Valid JSON</div>';}
+      catch(e){$("js_msg").innerHTML=`<div class="err">${e.message}</div>`;}
+    }
+    $("js_fmt").onclick=()=>run(false); $("js_min").onclick=()=>run(true);
+    $("js_copy").onclick=async()=>{try{await navigator.clipboard.writeText($("js_out").textContent);}catch(e){}$("js_copy").textContent="Copied!";setTimeout(()=>$("js_copy").textContent="Copy Output",1400);};
+    $("bEn").onclick=()=>{$("bEn").classList.add("on");$("bKo").classList.remove("on");$("t_h1").textContent="JSON Formatter & Validator";$("t_desc").textContent="Pretty-print, minify, and validate JSON locally in your browser.";};
+    $("bKo").onclick=()=>{$("bKo").classList.add("on");$("bEn").classList.remove("on");$("t_h1").textContent="JSON 포맷터 · 검증기";$("t_desc").textContent="JSON 데이터를 브라우저에서 바로 정렬, 압축, 검증합니다.";};
+    run(false);
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e219086ad07340a6bde45018f8a852bd"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
